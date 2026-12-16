@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tzshift-py"
+version = "0.1.0"
+description = "Convert a date/time between time zones and explain the shift plainly: offset, day change, DST gap/fold warnings. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Zainal Nuzuli" },
+]
+keywords = ["timezone", "time-zone", "datetime", "converter", "cli", "zoneinfo", "wib"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+tzshift = "tzshift.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Nuzuli/tzshift"
+Repository = "https://github.com/Nuzuli/tzshift"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
